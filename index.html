@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nest • Панель керування розумним домом</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="app">
+  <!-- =================== САЙДБАР =================== -->
+  <aside class="sidebar neu-raised" id="sidebar" style="border-radius:0 26px 26px 0;">
+    <button class="icon-btn sidebar-close neu-raised-sm tap" id="closeSidebar" aria-label="Закрити меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="brand">
+      <div class="brand-mark neu-raised-sm">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Nest</div>
+        <div class="brand-sub" id="brandSub">SMART HOME</div>
+      </div>
+    </div>
+
+    <div class="profile-card neu-raised-sm">
+      <div class="avatar">ОП</div>
+      <div class="profile-info">
+        <div class="profile-name" id="profileName">Олексій Петренко</div>
+        <div class="profile-status"><span class="dot-live"></span> <span id="profileStatusText">Вдома</span></div>
+      </div>
+    </div>
+
+    <div class="network-card neu-raised-sm">
+      <div class="network-row">
+        <div class="network-left">
+          <div class="network-icon neu-pressed">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8.5a16 16 0 0 1 20 0"/><path d="M5.5 12.5a11 11 0 0 1 13 0"/><path d="M9 16.5a6 6 0 0 1 6 0"/><circle cx="12" cy="20" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div>
+            <div class="network-name">Wi-Fi 5GHz</div>
+            <div class="network-sub">Home_Network_5G</div>
+          </div>
+        </div>
+        <div class="ping-pill neu-pressed" id="pingLabel">12 мс</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-label" id="navRoomsLabel">Кімнати · клімат</div>
+      <nav class="room-tabs" id="roomTabs" style="margin-top:11px;"></nav>
+    </div>
+
+    <div class="sidebar-foot neu-pressed" id="sidebarFoot">
+      <b>18 пристроїв</b> онлайн · останнє оновлення щойно
+    </div>
+  </aside>
+
+  <!-- =================== ОСНОВНИЙ КОНТЕНТ =================== -->
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger neu-raised-sm tap" id="openSidebar" aria-label="Відкрити меню">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1 class="greeting-title" id="greetingTitle">Доброго вечора, Олексію</h1>
+          <div class="greeting-sub" id="clock">--:-- · середа, 19 серпня</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn neu-raised-sm tap lang-toggle" id="langToggle" aria-label="Змінити мову">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+          <span id="langLabel">UA</span>
+        </button>
+        <button class="icon-btn neu-raised-sm tap theme-toggle" id="themeToggle" aria-label="Перемкнути тему">
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M20.5 14.7A8.5 8.5 0 1 1 9.3 3.5a7 7 0 0 0 11.2 11.2Z"/></svg>
+        </button>
+        <button class="icon-btn neu-raised-sm tap" id="notifBtn" aria-label="Сповіщення">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ КЛІМАТ-КОНТРОЛЬ ============ -->
+      <section class="climate-card neu-raised">
+        <div class="climate-top">
+          <h2 id="climateTitle">Клімат-контроль</h2>
+          <div class="room-badge neu-pressed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/></svg>
+            <span id="climateRoomLabel">Living Room</span>
+          </div>
+        </div>
+
+        <div class="climate-body">
+          <div class="dial-wrap" id="dialWrap">
+            <svg id="dialSvg" viewBox="0 0 280 280">
+              <defs>
+                <linearGradient id="tempGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="var(--cold)"/>
+                  <stop offset="100%" stop-color="var(--warm)"/>
+                </linearGradient>
+              </defs>
+              <path id="dialTrack" fill="none" stroke="var(--shadow-dark)" stroke-width="16" stroke-linecap="round"/>
+              <path id="dialTrackLight" fill="none" stroke="var(--shadow-light)" stroke-width="16" stroke-linecap="round" opacity="0" ></path>
+              <path id="dialProgress" fill="none" stroke="url(#tempGrad)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+            </svg>
+            <div class="dial-handle neu-raised-sm" id="dialHandle"></div>
+            <div class="dial-center neu-pressed">
+              <div class="dial-temp" id="dialTemp">22<span>°C</span></div>
+              <div class="dial-label" id="dialLabelText">Задана температура</div>
+              <div class="dial-meta">
+                <div class="dial-meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7C9 7 6.5 10.4 6.5 13.8a5.5 5.5 0 0 0 11 0C17.5 10.4 15 7 12 2.7Z"/></svg>
+                  <span id="humidityVal">47%</span>
+                </div>
+                <div class="dial-meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h9a3 3 0 1 0-3-3"/><path d="M4 17h12a3 3 0 1 1-3 3"/></svg>
+                  <span id="co2Val">612 ppm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="climate-side">
+            <div class="mode-group">
+              <div class="mode-group-label" id="modeGroupLabel">Режим</div>
+              <button class="mode-btn eco neu-raised-sm tap" data-mode="eco" data-temp="19">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c6-2 8-7 8-12V6l-8-3-8 3v4c0 5 2 10 8 12Z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span id="modeEcoLabel">Eco</span>
+                <span class="mb-desc">19°</span>
+              </button>
+              <button class="mode-btn comfort neu-raised-sm tap active" data-mode="comfort" data-temp="22">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.6 5.6l2 2M3 12h3M5.6 18.4l2-2M12 18v3M18.4 18.4l-2-2M21 12h-3M18.4 5.6l-2 2"/><circle cx="12" cy="12" r="3.2"/></svg>
+                <span id="modeComfortLabel">Comfort</span>
+                <span class="mb-desc">22°</span>
+              </button>
+              <button class="mode-btn night neu-raised-sm tap" data-mode="night" data-temp="24">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.7A8.5 8.5 0 1 1 9.3 4a7 7 0 0 0 10.7 10.7Z"/></svg>
+                <span id="modeNightLabel">Night</span>
+                <span class="mb-desc">24°</span>
+              </button>
+            </div>
+            <div class="range-quick">
+              <span>18°</span>
+              <span id="rangeQuickLabel">Діапазон</span>
+              <span>28°</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ОСВІТЛЕННЯ ============ -->
+      <section class="lighting-block">
+        <div class="section-head">
+          <h2 id="lightingTitle">Освітлення</h2>
+          <span class="muted" id="lightsSummary">3 з 6 увімкнено</span>
+        </div>
+        <div class="lighting-grid" id="lightingGrid"></div>
+      </section>
+
+      <!-- ============ ПОГОДА ============ -->
+      <section class="weather-widget neu-raised">
+        <div class="section-head" style="margin-bottom:0;">
+          <h2 id="weatherTitle">Погода сьогодні</h2>
+          <span class="muted" id="weatherUpdated">Оновлено щойно</span>
+        </div>
+        <div class="weather-top">
+          <div class="weather-now">
+            <div class="wicon partly weather-now-icon"><div class="w-sun"></div><div class="w-cloud"></div></div>
+            <div>
+              <div class="weather-now-temp">21<span>°C</span></div>
+              <div class="weather-now-desc" id="weatherDesc">Мінлива хмарність, легкий вітер</div>
+              <div class="weather-now-range" id="weatherRange">Макс 23° · Мін 15° · Вологість 58%</div>
+            </div>
+          </div>
+        </div>
+        <div class="weather-strip" id="weatherStrip"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
